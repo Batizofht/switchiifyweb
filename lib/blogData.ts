@@ -12,9 +12,9 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: 'building-gamingar-engine',
-    title: 'How We Built the Gamingar Engine from Scratch',
-    excerpt: 'The Gamingar engine required rethinking how game input works at a fundamental level. We didn\'t start with Unity or Unreal — we started with a blank page.',
+    slug: 'building-gemingar-engine',
+    title: 'How We Built the Gemingar Engine from Scratch',
+    excerpt: 'The Gemingar engine required rethinking how game input works at a fundamental level. We didn\'t start with Unity or Unreal — we started with a blank page.',
     category: 'Engineering',
     date: 'Jun 14, 2026',
     readTime: '8 min read',
@@ -22,13 +22,13 @@ export const blogPosts: BlogPost[] = [
     author: 'Switchiify Engineering',
     content: `
 <h2>The Problem with Existing Engines</h2>
-<p>When we started building Gamingar, the first question wasn't "which engine should we use?" It was "do any of these engines actually solve what we're trying to do?" The answer, after weeks of prototyping, was no.</p>
-<p>Existing game engines are built around a set of assumptions that made sense in 2010: input is binary, rendering pipelines are fixed, and the game loop runs at a constant tick. Gamingar needed something different — an engine that treats input as a continuous signal, not a discrete event.</p>
+<p>When we started building Gemingar, the first question wasn't "which engine should we use?" It was "do any of these engines actually solve what we're trying to do?" The answer, after weeks of prototyping, was no.</p>
+<p>Existing game engines are built around a set of assumptions that made sense in 2010: input is binary, rendering pipelines are fixed, and the game loop runs at a constant tick. Gemingar needed something different — an engine that treats input as a continuous signal, not a discrete event.</p>
 <h2>The Technical Challenge</h2>
-<p>The core innovation in the Gamingar engine is what we call Adaptive Input Resolution (AIR). Instead of mapping button presses to actions, AIR treats every input device as a stream of state data. The engine then runs a small inference model on that stream to determine intent.</p>
+<p>The core innovation in the Gemingar engine is what we call Adaptive Input Resolution (AIR). Instead of mapping button presses to actions, AIR treats every input device as a stream of state data. The engine then runs a small inference model on that stream to determine intent.</p>
 <p>This sounds expensive. In practice, the inference model is small enough to run at 4000Hz on commodity hardware — fast enough that the player never perceives it as latency.</p>
 <h2>What We Learned</h2>
-<p>The biggest lesson from building Gamingar's engine was that performance comes from architecture, not optimization. We spent the first six months getting the architecture right. The last three months were spent making sure we hadn't broken anything. The optimization happened mostly for free, as a consequence of the architecture we'd chosen.</p>
+<p>The biggest lesson from building Gemingar's engine was that performance comes from architecture, not optimization. We spent the first six months getting the architecture right. The last three months were spent making sure we hadn't broken anything. The optimization happened mostly for free, as a consequence of the architecture we'd chosen.</p>
     `,
   },
   {
@@ -53,22 +53,22 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'designing-openspace',
-    title: 'Inside the Design Process for OpenSpace',
-    excerpt: 'OpenSpace went through 14 major design revisions before we shipped v1. Here\'s what we learned about designing for collaboration.',
+    title: 'Designing OpenSpace: Monitoring People Can Trust',
+    excerpt: 'An AI that watches a factory floor, a classroom or a home has to earn trust from the people it watches, not only the people who pay for it. Here is how that shapes the design.',
     category: 'Design',
     date: 'Jun 1, 2026',
-    readTime: '5 min read',
-    image: '/designing_images_support/55efb200a4d135e0643e3adcd64d0f7ddd200650.png',
+    readTime: '4 min read',
+    image: '/images/reference/control-room.jpg',
     author: 'Switchiify Design',
     content: `
-<h2>The First Version Was Wrong</h2>
-<p>OpenSpace v0.1 looked like every other collaborative tool on the market. It had a sidebar, a main content area, and a list of people. It was correct in every obvious way and wrong in every interesting one.</p>
-<p>The core problem: we had designed a tool for sharing documents, when what teams actually need is a tool for sharing context. Those are very different problems.</p>
-<h2>Designing for Context, Not Content</h2>
-<p>The breakthrough came when one of our designers asked a simple question: "what does a team actually need to see to make a good decision together?" The answer wasn't "a document." It was a combination of information, history, and relationship — context.</p>
-<p>OpenSpace v2 was built around this insight. The primary unit of organization isn't a file or a channel — it's a workspace, which holds all three things together.</p>
-<h2>What Shipped</h2>
-<p>The version we shipped still has a sidebar. Some things are just ergonomic. But the logic underneath — the way information flows, the way history is preserved, the way context is surfaced at the right moment — is completely different from what we started with. That's what took 14 revisions.</p>
+<h2>Most Footage Is Never Watched</h2>
+<p>Factories, schools and buildings already collect huge amounts of video and sensor data. Almost none of it is looked at until after something has gone wrong. OpenSpace started from a simple idea: put AI on that data so problems are seen while they can still be fixed.</p>
+<h2>Fewer, Better Alerts</h2>
+<p>The fastest way to make a monitoring system useless is to make it noisy. If a supervisor gets an alert every few minutes, they stop reading them. So OpenSpace learns what normal looks like for each place before it starts raising anything, and every alert arrives with the clip or the reading that caused it, so the person receiving it can judge it in seconds.</p>
+<h2>Designed for the People Being Watched, Too</h2>
+<p>A system that tracks performance can easily become a system that punishes people. We designed against that from the start: people are told what is tracked, performance views focus on lines, shifts and processes rather than on individuals, and decisions about a person stay with a person.</p>
+<h2>One Platform, Very Different Places</h2>
+<p>A production line, a classroom, a family home and a guarded gate look nothing alike, but the questions are the same: what is happening, is it normal, and who needs to know? Building OpenSpace around those three questions is what lets one platform serve all four.</p>
     `,
   },
   {

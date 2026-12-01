@@ -14,13 +14,13 @@ const work = [
     href: '/services',
   },
   {
-    name: 'Gamingar',
-    body: 'Our games studio. We are building HIST, an open world rooted in Rwandan history and stories.',
-    href: '/gamingar',
+    name: 'Gemingar',
+    body: 'Our games studio, with its own engine and tools. Its first game is HIST.',
+    href: '/gemingar',
   },
   {
     name: 'OpenSpace',
-    body: 'A shared workspace for teams and businesses, run on Spandbox.',
+    body: 'AI automation and monitoring for factories, schools, homes and secured sites.',
     href: '/openspace',
   },
   {

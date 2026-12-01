@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_DESCRIPTION =
-  "Switchiify designs and builds custom software, embedded systems and interactive worlds — including HIST, the first game from Gamingar.";
+  "Switchiify designs and builds custom software, embedded systems and interactive worlds — including HIST, the first game from Gemingar.";
 
 export const viewport: Viewport = {
   themeColor: "#000000",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     "Switchiify",
     "custom software",
     "embedded systems",
-    "Gamingar",
+    "Gemingar",
     "HIST",
     "OpenSpace",
     "Neuro AI",

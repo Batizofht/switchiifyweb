@@ -14,12 +14,12 @@ export default function LaboratoryResearchPage() {
       path="/research/laboratory"
       parent={{ label: 'Research', href: '/research' }}
       title="Where every product starts."
-      tagline="A shared testing ground for Gamingar, Neuro AI, and OpenSpace."
+      tagline="A shared testing ground for Gemingar, Neuro AI, and OpenSpace."
       description="Our laboratory is where early prototypes across every Switchiify platform get tested against real conditions before anything ships — from load testing to human trials."
       features={[
         { title: 'Human Trials', desc: 'Structured user testing across every product before public release.' },
         { title: 'Load & Stress Testing', desc: 'Infrastructure and hardware pushed to their limits before customers ever see them.' },
-        { title: 'Cross-Team Collaboration', desc: 'A shared space where Gamingar, Neuro AI, and OpenSpace teams test together.' },
+        { title: 'Cross-Team Collaboration', desc: 'A shared space where Gemingar, Neuro AI, and OpenSpace teams test together.' },
       ]}
     />
   );

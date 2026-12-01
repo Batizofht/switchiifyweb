@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Sign Up',
-  description: 'Create a free Switchiify account and get access to Gamingar, Neuro AI, OpenSpace, and everything Switchiify builds.',
+  description: 'Create a free Switchiify account and get access to Gemingar, Neuro AI, OpenSpace, and everything Switchiify builds.',
   path: '/signup',
 });
 

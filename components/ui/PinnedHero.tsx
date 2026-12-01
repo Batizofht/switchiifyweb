@@ -5,6 +5,10 @@ import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { AutoVideo } from './AutoVideo';
 
+/** Static film-grain tile (SVG noise), drawn once; nothing animates. */
+const GRAIN =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+
 interface PinnedHeroProps {
   /** Background video clip(s). Several clips play one after another. */
   video?: string | string[];
@@ -67,9 +71,24 @@ export function PinnedHero({
             style={{ objectPosition: imagePosition }}
           />
         ) : null}
+        {/* Layered grade: navbar fade, text-side shade, edge vignette, bottom fade, film grain. */}
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" aria-hidden="true" />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/35 via-30% to-transparent to-60%"
+          className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 via-50% to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55) 100%)' }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black via-black/40 via-30% to-transparent to-65%"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 opacity-[0.07] mix-blend-overlay pointer-events-none"
+          style={{ backgroundImage: GRAIN, backgroundSize: '180px 180px' }}
           aria-hidden="true"
         />
         <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-black" aria-hidden="true" />

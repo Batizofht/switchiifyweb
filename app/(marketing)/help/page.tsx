@@ -23,7 +23,7 @@ const questions = [
   },
   {
     q: 'I need help with OpenSpace.',
-    a: 'OpenSpace accounts are managed on Spandbox. Sign in there for workspace settings, or write to support with the name of your workspace.',
+    a: 'OpenSpace accounts are managed on Spandbox. Sign in there for account settings, or write to support with the name of your organisation.',
   },
   {
     q: 'I found a security problem.',

@@ -12,7 +12,7 @@ const model = [
   },
   {
     title: 'Products that compound',
-    body: 'Gamingar, OpenSpace and Neuro AI are built on the same skills and tools as our services, so each client project strengthens the products and the reverse.',
+    body: 'Gemingar, OpenSpace and Neuro AI are built on the same skills and tools as our services, so each client project strengthens the products and the reverse.',
   },
   {
     title: 'Built in Kigali',
@@ -21,8 +21,8 @@ const model = [
 ];
 
 const products = [
-  { name: 'Gamingar', body: 'Our games studio, building HIST: an open world rooted in Rwandan history.', href: '/gamingar' },
-  { name: 'OpenSpace', body: 'A shared workspace for teams and businesses, run on Spandbox.', href: '/openspace' },
+  { name: 'Gemingar', body: 'Our games studio, with its own engine and tools. Its first game is HIST.', href: '/gemingar' },
+  { name: 'OpenSpace', body: 'AI automation and monitoring for factories, schools, homes and secured sites.', href: '/openspace' },
   { name: 'Neuro AI', body: 'An assistant that adapts to the person using it.', href: '/neuroai' },
   { name: 'Services', body: 'Custom software, embedded systems, automation and AI integration.', href: '/services' },
 ];

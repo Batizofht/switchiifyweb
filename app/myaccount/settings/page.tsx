@@ -57,7 +57,7 @@ export default function SettingsPage() {
           <p className="text-white text-sm font-medium mb-0.5">Delete Account</p>
           <p className="text-zinc-500 text-xs">Permanently remove your account and all associated data.</p>
         </div>
-        <button className="inline-flex items-center px-6 py-2.5 rounded-sm border border-red-400/40 text-red-400 text-xs font-semibold uppercase tracking-[0.1em] hover:bg-red-400/10 hover:border-red-400/60 transition-all duration-300 shrink-0">
+        <button className="inline-flex items-center px-6 py-2.5 rounded-full border border-red-400/40 text-red-400 text-sm font-semibold hover:bg-red-400/10 hover:border-red-400/60 transition-all duration-300 shrink-0">
           Delete Account
         </button>
       </div>

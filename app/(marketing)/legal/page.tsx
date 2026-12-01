@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy',
-  description: 'How Switchiify Platforms Inc. collects, uses, and protects your information across Gamingar, Neuro AI, and OpenSpace.',
+  description: 'How Switchiify Platforms Inc. collects, uses, and protects your information across Gemingar, Neuro AI, and OpenSpace.',
   path: '/legal',
 });
 
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="prose-switchiify">
           <p>
-            Switchiify Platforms Inc. (&ldquo;Switchiify,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) builds Gamingar, Neuro AI, and OpenSpace. This policy explains what information we collect across those products, why we collect it, and the choices you have.
+            Switchiify Platforms Inc. (&ldquo;Switchiify,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) builds Gemingar, Neuro AI, and OpenSpace. This policy explains what information we collect across those products, why we collect it, and the choices you have.
           </p>
 
           <h2>Information We Collect</h2>

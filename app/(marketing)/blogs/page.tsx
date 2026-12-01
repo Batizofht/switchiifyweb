@@ -83,7 +83,7 @@ export default function BlogsIndexPage() {
             transition={{ duration: 0.5, delay: 0.22 }}
             className="mt-6 text-zinc-400 text-base leading-relaxed max-w-xl"
           >
-            Writing from the people building Gamingar, Neuro AI, and OpenSpace.
+            Writing from the people building Gemingar, Neuro AI, and OpenSpace.
             Engineering decisions, design thinking, and what it means to build
             technology from Kigali for the world.
           </motion.p>
@@ -185,7 +185,7 @@ export default function BlogsIndexPage() {
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
                     className={[
-                      'px-4 py-1.5 rounded-sm border text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-300 cursor-pointer',
+                      'px-4 py-1.5 rounded-full border text-sm font-semibold transition-colors duration-300 cursor-pointer',
                       isActive
                         ? 'border-white text-white bg-white/10'
                         : 'border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600',
@@ -227,7 +227,7 @@ export default function BlogsIndexPage() {
                 </p>
                 <button
                   onClick={() => setActiveCategory('All')}
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-sm border border-zinc-800 text-zinc-400 text-xs font-semibold uppercase tracking-[0.1em] hover:text-white hover:border-zinc-600 transition-colors duration-300"
+                  className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-zinc-800 text-zinc-400 text-sm font-semibold hover:text-white hover:border-zinc-600 transition-colors duration-300"
                 >
                   See all articles
                 </button>
@@ -262,14 +262,14 @@ export default function BlogsIndexPage() {
           <Reveal delay={0.25}>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/gamingar"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
+                href="/gemingar"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors duration-300"
               >
                 Explore Products
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-white/60 hover:bg-white/5 transition-all duration-300"
               >
                 About Switchiify
               </Link>

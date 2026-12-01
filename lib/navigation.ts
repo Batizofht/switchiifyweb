@@ -55,7 +55,7 @@ export const gamesServices: NavLink[] = [
   {
     label: 'Open-world production',
     href: '/services/aaa-games',
-    description: 'Large, persistent worlds — the kind we build for HIST.',
+    description: 'Large, persistent worlds for studios and publishers.',
   },
   {
     label: '3D world design',
@@ -75,7 +75,7 @@ export const gamesServices: NavLink[] = [
 ];
 
 export const platforms: NavLink[] = [
-  { label: 'OpenSpace', href: '/openspace', description: 'A shared workspace for teams and businesses.' },
+  { label: 'OpenSpace', href: '/openspace', description: 'AI automation and monitoring for factories, schools, homes and sites.' },
   { label: 'Neuro AI', href: '/neuroai', description: 'Assistive AI that adapts to the person using it.' },
   {
     label: 'Spandbox',

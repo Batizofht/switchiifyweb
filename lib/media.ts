@@ -5,14 +5,14 @@
  * (and delete `credit`, which only applies to third-party photos).
  * Nothing else in the codebase needs to change.
  *
- * Third-party photos below come from Wikimedia Commons under Creative Commons
- * licences that allow commercial use with attribution. They are labelled on the
+ * Third-party photos below come from Wikimedia Commons, either public domain
+ * or under Creative Commons licences that allow commercial use. They are labelled on the
  * page as real-world references — never as game footage.
  */
 
 export interface MediaCredit {
   author: string;
-  license: 'CC BY 4.0' | 'CC BY-SA 4.0' | 'CC BY-SA 3.0';
+  license: 'CC BY 4.0' | 'CC BY-SA 4.0' | 'CC BY-SA 3.0' | 'CC0' | 'Public domain';
   /** Page of the original file. */
   source: string;
 }
@@ -29,6 +29,8 @@ export const licenseUrls: Record<MediaCredit['license'], string> = {
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
   'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/',
 };
 
 /*
@@ -42,8 +44,8 @@ export const licenseUrls: Record<MediaCredit['license'], string> = {
 export const videos = {
   /** Home hero: the two original hero clips, played one after another. */
   homeHero: ['/vid/web/rwanda.mp4', '/vid/web/first.mp4'],
-  /** Gamingar hero and home Gamingar section. */
-  gamingar: '/vid/web/gamingar.mp4',
+  /** Gemingar hero and home Gemingar section. */
+  gemingar: '/vid/web/gemingar.mp4',
 };
 
 /** The poster frame for a clip in /vid/web, or undefined for any other path. */
@@ -53,36 +55,6 @@ export function videoPoster(src: string): string | undefined {
 }
 
 export const media = {
-  kingsPalace: {
-    src: '/images/reference/kings-palace-nyanza.jpg',
-    alt: 'The reconstructed royal residence at the King’s Palace Museum in Nyanza, Rwanda: a tall dome of thatch with an arched doorway.',
-    caption: 'Reference: King’s Palace, Nyanza',
-    credit: {
-      author: 'Yakov Fedorov',
-      license: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:King%27s_Palace_Museum_2022-1.jpg',
-    },
-  },
-  palaceCeiling: {
-    src: '/images/reference/palace-ceiling.jpg',
-    alt: 'The woven interior of a traditional Rwandan royal house, rings of reed spiralling to the roof.',
-    caption: 'Reference: woven roof, King’s Palace, Nyanza',
-    credit: {
-      author: 'Yakov Fedorov',
-      license: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:King%27s_Palace_Museum_2022-3.jpg',
-    },
-  },
-  agaseke: {
-    src: '/images/reference/agaseke-baskets.jpg',
-    alt: 'Agaseke baskets with pointed lids displayed inside a traditional house.',
-    caption: 'Reference: agaseke baskets',
-    credit: {
-      author: 'Yakov Fedorov',
-      license: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:King%27s_Palace_Museum_2022-2.jpg',
-    },
-  },
   rwandaHills: {
     src: '/images/reference/rwanda-hills-mist.jpg',
     alt: 'Morning mist settled in the valleys between the hills of Rwanda.',
@@ -109,6 +81,26 @@ export const media = {
       author: 'Mister rf',
       license: 'CC BY-SA 4.0',
       source: 'https://commons.wikimedia.org/wiki/File:MK38P70_and_MBM2716.jpg',
+    },
+  },
+  assemblyLine: {
+    src: '/images/reference/assembly-line.jpg',
+    alt: 'Car bodies moving down an assembly line, seen from above, with workers fitting parts inside them.',
+    caption: 'Reference: a car assembly line',
+    credit: {
+      author: 'Carol M. Highsmith',
+      license: 'Public domain',
+      source: "https://commons.wikimedia.org/wiki/File:Hyundai%27s_first_assembly_and_manufacturing_plant_in_the_United_States_is_right_outside_of_Montgomery,_Alabama_LCCN2010637653.tif",
+    },
+  },
+  controlRoom: {
+    src: '/images/reference/control-room.jpg',
+    alt: 'A curved control room desk facing a wall of large screens showing live system status.',
+    caption: 'Reference: an operations control room',
+    credit: {
+      author: 'Nylki',
+      license: 'CC0',
+      source: 'https://commons.wikimedia.org/wiki/File:Control_room_of_BESSY_II,_2025-06-28.jpeg',
     },
   },
 } satisfies Record<string, MediaAsset>;

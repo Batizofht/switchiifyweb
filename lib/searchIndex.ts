@@ -28,17 +28,17 @@ const pages: RawEntry[] = [
   })),
   {
     kind: 'page',
-    title: 'Gamingar',
+    title: 'Gemingar',
     description: 'The Switchiify games studio.',
-    href: '/gamingar',
+    href: '/gemingar',
     keywords: 'games studio gemingar engine',
   },
   {
     kind: 'page',
     title: 'HIST',
-    description: 'Our first game — an open world set in the hills of Gasabo.',
-    href: '/gamingar#hist',
-    keywords: 'game open world gasabo rugende story history',
+    description: 'The first game from Gemingar.',
+    href: '/gemingar#hist',
+    keywords: 'game gemingar first game',
   },
   ...platforms.map<RawEntry>((p) => ({
     kind: 'page',
@@ -92,7 +92,7 @@ export const searchIndex: SearchEntry[] = [...pages, ...posts].map((e) => ({
   haystack: `${e.title} ${e.description} ${e.keywords ?? ''}`.toLowerCase(),
 }));
 
-export const suggestedHrefs = ['/services/software', '/services/embedded', '/gamingar#hist', '/enterprise', '/contact'];
+export const suggestedHrefs = ['/services/software', '/services/embedded', '/gemingar#hist', '/enterprise', '/contact'];
 
 /** Every word in the query must appear; titles that match rank first. */
 export function searchSite(query: string, limit = 8): { pages: SearchEntry[]; posts: SearchEntry[] } {

@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Terms & Conditions',
-  description: "The terms governing your use of Switchiify's products, including Gamingar, Neuro AI, and OpenSpace.",
+  description: "The terms governing your use of Switchiify's products, including Gemingar, Neuro AI, and OpenSpace.",
   path: '/terms',
 });
 
@@ -17,7 +17,7 @@ export default function TermsPage() {
 
         <div className="prose-switchiify">
           <p>
-            These Terms govern your use of Switchiify&apos;s products, including Gamingar, Neuro AI, and OpenSpace (together, the &ldquo;Services&rdquo;). By creating an account or using the Services, you agree to these Terms.
+            These Terms govern your use of Switchiify&apos;s products, including Gemingar, Neuro AI, and OpenSpace (together, the &ldquo;Services&rdquo;). By creating an account or using the Services, you agree to these Terms.
           </p>
 
           <h2>Using Our Services</h2>
@@ -34,7 +34,7 @@ export default function TermsPage() {
           </ul>
 
           <h2>Intellectual Property</h2>
-          <p>Switchiify retains all rights to the Services, including the Gamingar engine, Neuro AI models, and OpenSpace platform. You retain ownership of the content you create using our products.</p>
+          <p>Switchiify retains all rights to the Services, including the Gemingar engine, Neuro AI models, and OpenSpace platform. You retain ownership of the content you create using our products.</p>
 
           <h2>Termination</h2>
           <p>You may stop using the Services at any time. We may suspend or terminate accounts that violate these Terms or that pose a security risk to other users.</p>

@@ -27,9 +27,8 @@ const groups: {
     index: '02',
     title: 'Games & interactive worlds',
     intro:
-      'The craft behind Gamingar and HIST, available to other studios and organisations — from a single 3D environment to a full production.',
+      'The craft behind Gemingar, available to other studios and organisations — from a single 3D environment to a full production.',
     links: gamesServices,
-    image: media.palaceCeiling,
   },
   {
     index: '03',

@@ -4,7 +4,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Hardware Built for What's Next",
-  description: 'Our electronics division designs the sensor arrays, control boards, and low-power systems that give Switchiify hardware its edge — from Gamingar peripherals to OpenSpace devices.',
+  description: 'Our electronics division designs the sensor arrays, control boards, and low-power systems that give Switchiify hardware its edge — from Gemingar peripherals to OpenSpace devices.',
   path: '/research/electronics',
 });
 
@@ -15,7 +15,7 @@ export default function ElectronicsResearchPage() {
       parent={{ label: 'Research', href: '/research' }}
       title="Hardware built for what's next."
       tagline="Custom silicon and circuit design for adaptive devices."
-      description="Our electronics division designs the sensor arrays, control boards, and low-power systems that give Switchiify hardware its edge — from Gamingar peripherals to OpenSpace devices."
+      description="Our electronics division designs the sensor arrays, control boards, and low-power systems that give Switchiify hardware its edge — from Gemingar peripherals to OpenSpace devices."
       features={[
         { title: 'Sensor Design', desc: 'Custom sensor arrays tuned for adaptive input and tactile feedback.' },
         { title: 'Low-Power Systems', desc: 'Circuit design optimized for battery life without sacrificing responsiveness.' },

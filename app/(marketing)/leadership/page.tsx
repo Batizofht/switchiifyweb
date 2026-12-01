@@ -7,7 +7,7 @@ const team = [
   {
     name: 'Mushinzimana Jean Baptiste',
     title: 'Chairman',
-    bio: 'Sets the long-term direction of Switchiify across its services and its products: Gamingar, Neuro AI and OpenSpace.',
+    bio: 'Sets the long-term direction of Switchiify across its services and its products: Gemingar, Neuro AI and OpenSpace.',
   },
   {
     name: 'Jean de Dieu Hatangimana',

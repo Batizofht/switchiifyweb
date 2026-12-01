@@ -8,7 +8,7 @@ const BASE_URL = "https://www.switchiify.com";
 const staticPages: { url: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { url: "/", priority: 1.0, changeFrequency: "weekly" },
   { url: "/about", priority: 0.9, changeFrequency: "monthly" },
-  { url: "/gamingar", priority: 0.9, changeFrequency: "weekly" },
+  { url: "/gemingar", priority: 0.9, changeFrequency: "weekly" },
   { url: "/openspace", priority: 0.9, changeFrequency: "weekly" },
   { url: "/neuroai", priority: 0.9, changeFrequency: "weekly" },
   { url: "/services", priority: 0.8, changeFrequency: "monthly" },

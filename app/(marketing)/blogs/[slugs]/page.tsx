@@ -112,7 +112,7 @@ export default async function BlogArticlePage({
         <p className="text-zinc-400 text-base mb-6">Want more from Switchiify?</p>
         <Link
           href="/blogs"
-          className="inline-flex items-center px-7 py-3 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
+          className="inline-flex items-center px-7 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors duration-300"
         >
           Read More Articles
         </Link>

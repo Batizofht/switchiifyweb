@@ -6,8 +6,8 @@ import { inboxes, mailto } from '@/lib/contact';
 const disciplines = [
   { title: 'Software engineering', team: 'Systems & software', body: 'Web, mobile and backend systems for clients and for our own products.' },
   { title: 'Embedded & electronics', team: 'Systems & software', body: 'Firmware, circuit design and the devices our systems run on.' },
-  { title: 'Rendering & engine', team: 'Gamingar', body: 'Real-time 3D, tools and engine work for HIST.' },
-  { title: '3D art & animation', team: 'Gamingar', body: 'Environments, characters and motion for the worlds we build.' },
+  { title: 'Rendering & engine', team: 'Gemingar', body: 'Real-time 3D, tools and engine work for HIST.' },
+  { title: '3D art & animation', team: 'Gemingar', body: 'Environments, characters and motion for the worlds we build.' },
   { title: 'Product design', team: 'Products', body: 'Interfaces for OpenSpace, Neuro AI and client systems.' },
   { title: 'Delivery & client work', team: 'Business', body: 'Scoping projects with clients and seeing them through to launch.' },
 ];

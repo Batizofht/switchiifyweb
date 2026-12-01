@@ -5,7 +5,7 @@ import { LinkButton } from '@/components/ui/LinkButton';
 const DISCORD = 'https://discord.gg/switchiify';
 
 const topics = [
-  { title: 'HIST and Gamingar', body: 'Follow the game as it is built, see work in progress and tell us what you want from the world.' },
+  { title: 'HIST and Gemingar', body: 'Follow the game as it is built, see work in progress and tell us what you want from the world.' },
   { title: 'OpenSpace and Neuro AI', body: 'Questions, ideas and feedback on our products, answered by the people who make them.' },
   { title: 'Building things', body: 'Software, electronics, 3D and game development: share what you are working on and get honest feedback.' },
   { title: 'Learning', body: 'For students and self-taught builders. Ask the questions you would be embarrassed to ask anywhere else.' },

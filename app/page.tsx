@@ -1,6 +1,6 @@
 import {
   HeroSection,
-  GamingarSection,
+  GemingarSection,
   NeuroAISection,
   OpenSpaceSection,
   ServicesSection,
@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <GamingarSection />
+      <GemingarSection />
       <NeuroAISection />
       <OpenSpaceSection />
       <ServicesSection />

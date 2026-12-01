@@ -26,10 +26,10 @@ const panels: Record<
   company: {
     groups: companyGroups,
     feature: {
-      href: '/gamingar',
-      image: '/brand/gamingar-wordmark.png',
-      kicker: 'Gamingar',
-      title: 'HIST — our first world, in development.',
+      href: '/gemingar',
+      image: '/brand/gemingar-wordmark.png',
+      kicker: 'Gemingar',
+      title: 'HIST, the first game from our studio.',
     },
   },
 };

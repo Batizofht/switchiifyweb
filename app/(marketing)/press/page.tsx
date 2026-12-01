@@ -30,10 +30,10 @@ const assets = [
     height: 3464,
   },
   {
-    name: 'Gamingar mark',
+    name: 'Gemingar mark',
     note: 'Colour · PNG',
-    file: '/brand/gamingar-mark.png',
-    preview: '/brand/gamingar-mark.png',
+    file: '/brand/gemingar-mark.png',
+    preview: '/brand/gemingar-mark.png',
     width: 256,
     height: 256,
   },
@@ -43,7 +43,7 @@ const facts = [
   { label: 'Company', value: 'Switchiify Platforms Inc.' },
   { label: 'Headquarters', value: 'Kigali, Rwanda' },
   { label: 'What we do', value: 'Custom software, embedded systems and interactive worlds' },
-  { label: 'Products', value: 'Gamingar (HIST), OpenSpace, Neuro AI, Spandbox' },
+  { label: 'Products', value: 'Gemingar (HIST), OpenSpace, Neuro AI, Spandbox' },
 ];
 
 export default function PressPage() {

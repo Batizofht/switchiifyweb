@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
               </div>
               <Link
                 href="/signin"
-                className="inline-flex items-center px-7 py-3 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300"
+                className="inline-flex items-center px-7 py-3 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-white/60 hover:bg-white/5 transition-all duration-300"
               >
                 Back to Sign In
               </Link>
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-white text-black py-3 rounded-sm text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300 mt-1"
+                  className="w-full bg-white text-black h-11 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-colors duration-300 mt-1"
                 >
                   Send Reset Link
                 </button>

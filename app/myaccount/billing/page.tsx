@@ -25,7 +25,7 @@ export default function BillingPage() {
         <div className="flex gap-3">
           <a
             href="mailto:support@switchiify.com?subject=Change%20plan"
-            className="inline-flex items-center px-6 py-2.5 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300"
+            className="inline-flex items-center px-6 py-2.5 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-white/60 hover:bg-white/5 transition-all duration-300"
           >
             Change Plan
           </a>
@@ -35,7 +35,7 @@ export default function BillingPage() {
       {/* Payment method */}
       <div className="p-6 rounded-md bg-white/[0.03] border border-white/10 mb-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-8 rounded-sm bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[10px] text-zinc-400 font-semibold shrink-0">
+          <div className="w-12 h-8 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-[10px] text-zinc-400 font-semibold shrink-0">
             VISA
           </div>
           <div>
@@ -43,7 +43,7 @@ export default function BillingPage() {
             <p className="text-zinc-500 text-xs">Expires 08/28</p>
           </div>
         </div>
-        <button className="inline-flex items-center px-6 py-2.5 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300">
+        <button className="inline-flex items-center px-6 py-2.5 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-white/60 hover:bg-white/5 transition-all duration-300">
           Update
         </button>
       </div>
@@ -61,7 +61,7 @@ export default function BillingPage() {
               <p className="text-zinc-500 text-xs">{inv.date}</p>
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-[10px] uppercase tracking-wider text-green-400 bg-green-400/10 px-2.5 py-1 rounded-sm font-semibold">
+              <span className="text-[10px] tracking-wider text-green-400 bg-green-400/10 px-2.5 py-1 rounded-full font-semibold">
                 {inv.status}
               </span>
               <span className="text-zinc-300 text-sm w-16 text-right">{inv.amount}</span>

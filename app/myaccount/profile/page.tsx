@@ -42,7 +42,7 @@ export default function ProfilePage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center px-7 py-3 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
+            className="inline-flex items-center px-7 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors duration-300"
           >
             Save Changes
           </button>
@@ -58,7 +58,7 @@ export default function ProfilePage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center px-7 py-3 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300"
+              className="inline-flex items-center px-7 py-3 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-white/60 hover:bg-white/5 transition-all duration-300"
             >
               Update Password
             </button>

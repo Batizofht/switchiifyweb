@@ -16,7 +16,7 @@ type NavItem =
 
 const navItems: NavItem[] = [
   { label: 'Services', panel: 'services' },
-  { label: 'Gamingar', href: '/gamingar' },
+  { label: 'Gemingar', href: '/gemingar' },
   { label: 'OpenSpace', href: '/openspace' },
   { label: 'Neuro AI', href: '/neuroai' },
   { label: 'Spandbox', href: 'https://spandbox.com', external: true },

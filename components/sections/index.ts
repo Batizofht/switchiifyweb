@@ -1,5 +1,5 @@
 export { HeroSection } from './HeroSection';
-export { GamingarSection } from './GamingarSection';
+export { GemingarSection } from './GemingarSection';
 export { NeuroAISection } from './NeuroAISection';
 export { OpenSpaceSection } from './OpenSpaceSection';
 export { ServicesSection } from './ServicesSection';

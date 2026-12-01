@@ -15,8 +15,8 @@ export const footerData: { title: string; links: NavLink[] }[] = [
   {
     title: 'Products',
     links: [
-      { label: 'Gamingar', href: '/gamingar' },
-      { label: 'HIST', href: '/gamingar#hist' },
+      { label: 'Gemingar', href: '/gemingar' },
+      { label: 'HIST', href: '/gemingar#hist' },
       { label: 'OpenSpace', href: '/openspace' },
       { label: 'Neuro AI', href: '/neuroai' },
       { label: 'Spandbox', href: 'https://spandbox.com', external: true },
