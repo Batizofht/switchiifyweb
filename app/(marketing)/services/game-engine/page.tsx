@@ -11,16 +11,10 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GameEnginePage() {
   return (
     <ServiceDetailTemplate
-      eyebrow="Switchiify Services — Engine Systems"
+      path="/services/game-engine"
       title="Game Engine Systems"
       tagline="Custom engine development and graphics pipeline engineering."
       description="We build and extend real-time engines — the same discipline behind Gamingar's Adaptive Input Resolution and rendering pipeline."
-      accentText="text-zinc-400"
-      stats={[
-        { value: '4000Hz', label: 'Input Sampling' },
-        { value: '60fps', label: 'Render Target' },
-        { value: '6', label: 'Custom Engines Built' }
-      ]}
       features={[
         { title: 'Rendering Pipelines', desc: "Custom graphics pipelines tuned for your platform and visual target." },
         { title: 'Engine Tooling', desc: "Editor and pipeline tools that make your team faster, not slower." },

@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Research',
-  description: 'The work behind what we ship — three research divisions building the hardware, systems, and testing infrastructure behind Gamingar, Neuro AI, and OpenSpace.',
+  description: 'Electronics, robotics and laboratory work behind the embedded systems, devices and products Switchiify delivers.',
   path: '/research',
 });
 

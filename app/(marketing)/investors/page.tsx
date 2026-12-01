@@ -1,186 +1,73 @@
-'use client';
-
 import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { PageIntro, SectionHead } from '@/components/ui/PageIntro';
+import { Reveal } from '@/components/ui/Reveal';
+import { LinkButton } from '@/components/ui/LinkButton';
+import { ArrowRight } from '@/components/ui/icons';
+import { inboxes, mailto } from '@/lib/contact';
 
-const stats = [
-  { value: '3', label: 'Product Lines' },
-  { value: '16+', label: 'Countries' },
-  { value: '2026', label: 'Founded' },
-  { value: 'Series A', label: 'Stage' },
+const model = [
+  {
+    title: 'Services that pay today',
+    body: 'Custom software, embedded systems and automation for organisations. Client work funds the company and keeps our engineering close to real problems.',
+  },
+  {
+    title: 'Products that compound',
+    body: 'Gamingar, OpenSpace and Neuro AI are built on the same skills and tools as our services, so each client project strengthens the products and the reverse.',
+  },
+  {
+    title: 'Built in Kigali',
+    body: 'An engineering team in Rwanda, building for clients and players at home and abroad.',
+  },
 ];
 
-const thesis = [
-  {
-    title: 'Technology Leadership',
-    desc: 'Switchiify operates in three high-growth markets simultaneously — gaming infrastructure, behavioral AI, and enterprise collaboration — with proprietary technology in each vertical.',
-  },
-  {
-    title: 'Massive Market Opportunity',
-    desc: 'The combined addressable market for Gamingar, Neuro AI, and OpenSpace exceeds $400B. We\'re entering at an inflection point, as users in emerging markets come online at scale.',
-  },
-  {
-    title: 'Experienced Team',
-    desc: 'Our team has built and scaled products used by tens of millions of people. We\'ve done this before — and we\'ve learned from every mistake.',
-  },
+const products = [
+  { name: 'Gamingar', body: 'Our games studio, building HIST: an open world rooted in Rwandan history.', href: '/gamingar' },
+  { name: 'OpenSpace', body: 'A shared workspace for teams and businesses, run on Spandbox.', href: '/openspace' },
+  { name: 'Neuro AI', body: 'An assistant that adapts to the person using it.', href: '/neuroai' },
+  { name: 'Services', body: 'Custom software, embedded systems, automation and AI integration.', href: '/services' },
 ];
 
 export default function InvestorsPage() {
-  const statsRef = useRef(null);
-  const thesisRef = useRef(null);
-  const statsInView = useInView(statsRef, { once: true, margin: '-80px' });
-  const thesisInView = useInView(thesisRef, { once: true, margin: '-80px' });
-
   return (
-    <div className="bg-black min-h-screen">
-      {/* Hero with dot-grid background */}
-      <section
-        className="relative min-h-[65vh] flex flex-col justify-end overflow-hidden"
-        style={{
-          backgroundImage: 'radial-gradient(circle, #27272a 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-        }}
+    <div className="bg-black">
+      <PageIntro
+        eyebrow="Investors"
+        title="A services business building its own products."
+        lede="Switchiify earns from engineering work for clients and invests in products of its own. If you would like to know more, we are glad to talk."
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black" />
-        <div className="relative z-10 max-w-[1400px] mx-auto w-full px-3 sm:px-6 md:px-10 pb-20 pt-40">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-5"
-          >
-            Investors
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.0] max-w-4xl mb-6"
-          >
-            Building the Future of Technology.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="text-zinc-400 text-base md:text-lg max-w-xl leading-relaxed mb-8"
-          >
-            Switchiify is a global technology company building the next generation of gaming, AI, and collaborative platforms — starting from Rwanda.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.35 }}
-          >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
-            >
-              Connect with Our Team
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+        <LinkButton href={mailto('partner', 'Investor enquiry')}>{inboxes.partner.address}</LinkButton>
+      </PageIntro>
 
-      {/* Stats */}
-      <section ref={statsRef} className="py-16 border-t border-zinc-900">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {stats.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 16 }}
-                animate={statsInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="p-6 md:p-8 rounded-md border border-white/10 text-center"
-              >
-                <p className="text-3xl md:text-4xl font-bold text-white mb-2">{s.value}</p>
-                <p className="text-zinc-500 text-sm">{s.label}</p>
-              </motion.div>
-            ))}
+      <section className="border-t border-line">
+        <div className="shell py-24 md:py-32">
+          <SectionHead eyebrow="How we grow" title="Two halves of one company" />
+          <div className="grid lg:grid-cols-12 gap-6">
+            <ul className="lg:col-span-9 lg:col-start-4 grid md:grid-cols-3 gap-x-8">
+              {model.map((m, i) => (
+                <Reveal as="li" key={m.title} delay={i * 0.06} className="border-t border-line pt-6 pb-8">
+                  <h3 className="text-lg font-medium text-white mb-2">{m.title}</h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed">{m.body}</p>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Investment Thesis */}
-      <section ref={thesisRef} className="py-24 md:py-32 border-t border-zinc-900">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={thesisInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="mb-14"
-          >
-            <p className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-4">Investment Thesis</p>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">Why Switchiify</h2>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {thesis.map((t, i) => (
-              <motion.div
-                key={t.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={thesisInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="p-8 rounded-md bg-white/[0.03] border border-white/10"
-              >
-                <h3 className="text-white font-semibold text-base mb-3">{t.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">{t.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Products */}
-      <section className="py-24 md:py-32 border-t border-zinc-900">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10">
-          <p className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-12">Our Products</p>
-          <div className="flex flex-col gap-6">
-            {[
-              { color: 'bg-green-400', name: 'Gamingar', desc: 'Next-generation gaming interface with adaptive input and cinematic 3D worlds.', href: '/gamingar' },
-              { color: 'bg-cyan-400', name: 'Neuro AI', desc: 'The only AI that learns from YOU — your voice, habits, and decisions.', href: '/neuroai' },
-              { color: 'bg-white', name: 'OpenSpace', desc: 'Business collaboration platform built for the way modern teams actually work.', href: '/openspace' },
-            ].map((p) => (
-              <div key={p.name} className="flex items-center gap-5 py-5 border-b border-zinc-900">
-                <div className={`w-2 h-2 rounded-full ${p.color} shrink-0`} />
-                <div className="flex-1">
-                  <p className="text-white font-medium text-sm mb-0.5">{p.name}</p>
-                  <p className="text-zinc-500 text-sm">{p.desc}</p>
-                </div>
-                <Link href={p.href} className="text-zinc-500 hover:text-white text-xs transition-colors shrink-0">
-                  Learn more →
+      <section className="border-t border-line">
+        <div className="shell py-24 md:py-32 grid lg:grid-cols-12 gap-6">
+          <p className="eyebrow lg:col-span-3 pt-2">What we build</p>
+          <ul className="lg:col-span-9 border-b border-line">
+            {products.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="group flex items-center justify-between gap-6 py-5 border-t border-line">
+                  <span className="text-lg text-white w-40 shrink-0">{p.name}</span>
+                  <span className="flex-1 text-zinc-400">{p.body}</span>
+                  <ArrowRight className="w-4 h-4 text-zinc-600 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
                 </Link>
-              </div>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 md:py-32 border-t border-zinc-900">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10 text-center">
-          <p className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-5">Get In Touch</p>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-            Interested in Investing?
-          </h2>
-          <p className="text-zinc-400 text-base max-w-md mx-auto leading-relaxed mb-10">
-            We&apos;re selective about our investors — we want partners who share our vision for what technology can do.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
-            >
-              Download Investment Deck
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300"
-            >
-              Schedule a Call
-            </Link>
-          </div>
+          </ul>
         </div>
       </section>
     </div>

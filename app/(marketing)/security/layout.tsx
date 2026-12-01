@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Security',
-  description: "Security isn't a feature we add at the end — encryption everywhere, least-privilege access, continuous monitoring, and independent audits across every Switchiify product.",
+  description: 'How Switchiify protects its products and client systems, and how to report a vulnerability to support@switchiify.com.',
   path: '/security',
 });
 

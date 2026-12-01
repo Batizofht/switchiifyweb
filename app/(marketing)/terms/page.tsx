@@ -9,10 +9,10 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function TermsPage() {
   return (
-    <div className="bg-black min-h-screen pt-40 pb-24 px-3 sm:px-6 md:px-10">
+    <div className="bg-black min-h-screen pt-36 md:pt-44 pb-24 shell">
       <div className="max-w-3xl mx-auto">
-        <p className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-5">Legal</p>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Terms &amp; Conditions</h1>
+        <p className="eyebrow mb-8">Legal</p>
+        <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-white mb-4">Terms &amp; Conditions</h1>
         <p className="text-zinc-500 text-sm mb-12">Last updated: January 1, 2026</p>
 
         <div className="prose-switchiify">
@@ -46,7 +46,7 @@ export default function TermsPage() {
           <p>We may update these Terms from time to time. We&apos;ll notify you of material changes before they take effect.</p>
 
           <h2>Contact</h2>
-          <p>Questions about these Terms can be sent through our <a href="/contact">contact page</a>.</p>
+          <p>Questions about these Terms can be sent to <a href="mailto:info@switchiify.com">info@switchiify.com</a>.</p>
         </div>
       </div>
     </div>

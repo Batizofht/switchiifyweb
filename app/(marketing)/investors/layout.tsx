@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Investors',
-  description: "Building the future of technology — Switchiify's investment thesis, products, and why Gamingar, Neuro AI, and OpenSpace are built for global scale.",
+  description: 'Switchiify earns from engineering work for clients and invests in its own products. Investor enquiries: partner@switchiify.com.',
   path: '/investors',
 });
 

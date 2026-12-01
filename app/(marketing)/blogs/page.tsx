@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { BlogCard } from '@/components/ui/Card/BlogCard';
@@ -112,10 +113,12 @@ export default function BlogsIndexPage() {
             >
               {/* Image — diagonal clip */}
               <div className="relative h-72 md:h-auto overflow-hidden">
-                <img
+                <Image
                   src={featured.image}
                   alt={featured.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                   style={{
                     clipPath: 'polygon(0 0, 100% 0, 92% 100%, 0 100%)',
                   }}

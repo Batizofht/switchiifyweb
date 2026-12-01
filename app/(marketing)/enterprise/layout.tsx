@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Enterprise',
-  description: 'Enterprise-grade systems built for critical environments — security, mobile-first design, and a global CDN across OpenSpace, Gamingar, and Neuro AI.',
+  description: 'Switchiify designs, builds and maintains custom software and embedded systems for companies and institutions — one accountable team from scoping to production.',
   path: '/enterprise',
 });
 

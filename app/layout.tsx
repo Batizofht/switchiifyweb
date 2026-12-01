@@ -14,20 +14,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_DESCRIPTION =
+  "Switchiify designs and builds custom software, embedded systems and interactive worlds — including HIST, the first game from Gamingar.";
+
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.switchiify.com"),
 
   title: {
-    default: "Switchiify",
+    default: "Switchiify — Systems, software and worlds",
     template: "%s | Switchiify",
   },
 
-  description: "Switchiify Platforms Inc. is a technology corporation that develops, manufactures, licenses, supports, and sells computer software, consumer electronics, personal computers, and related services.",
-  keywords: ["Switchiify", "Switchiify Platforms Inc.", "Technology", "Software", "Consumer Electronics", "Personal Computers", "Services"],
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Switchiify",
+    "custom software",
+    "embedded systems",
+    "Gamingar",
+    "HIST",
+    "OpenSpace",
+    "Neuro AI",
+    "Spandbox",
+  ],
   authors: [{ name: "Switchiify Platforms Inc.", url: "https://www.switchiify.com" }],
   creator: "Switchiify",
   publisher: "Switchiify",
@@ -44,23 +57,21 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.switchiify.com",
     title: "Switchiify",
-    description: "Switchiify Platforms Inc. is a technology corporation that develops, manufactures, licenses, supports, and sells computer software, consumer electronics, personal computers, and related services.",
-
+    description: SITE_DESCRIPTION,
     siteName: "Switchiify",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Switchiify Open Graph Image",
+        alt: "Switchiify",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Switchiify",
-    description:
-      "Innovating software, consumer electronics, and digital experiences.",
+    description: SITE_DESCRIPTION,
     images: ["/twitter-image.png"],
     creator: "@switchiify",
   },
@@ -70,24 +81,18 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
 
-
   manifest: "/manifest.webmanifest",
 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "WebSite"],
+  "@type": "Organization",
   name: "Switchiify",
+  legalName: "Switchiify Platforms Inc.",
   url: "https://www.switchiify.com",
   logo: "https://www.switchiify.com/icon.png",
-  description:
-    "Switchiify Platforms Inc. is a technology corporation that develops, manufactures, licenses, supports, and sells computer software, consumer electronics, personal computers, and related services.",
+  description: SITE_DESCRIPTION,
   sameAs: ["https://spandbox.com"],
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://www.switchiify.com/search?q={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export default function RootLayout({
@@ -98,16 +103,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}
       >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <NavBar />
-        <main className="min-h-screen bg-black">
-          {children}
-        </main>
+        <main className="min-h-screen">{children}</main>
         <Footer />
       </body>
     </html>

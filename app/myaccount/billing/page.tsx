@@ -24,7 +24,7 @@ export default function BillingPage() {
         </div>
         <div className="flex gap-3">
           <a
-            href="/contact"
+            href="mailto:support@switchiify.com?subject=Change%20plan"
             className="inline-flex items-center px-6 py-2.5 rounded-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.1em] hover:border-white/60 hover:bg-white/5 transition-all duration-300"
           >
             Change Plan

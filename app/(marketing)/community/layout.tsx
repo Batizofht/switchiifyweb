@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Community',
-  description: 'Switchiify was built in Rwanda for the world — join a global community of builders, creators, and visionaries shaping Gamingar, Neuro AI, and OpenSpace.',
+  description: 'The Switchiify community: talk with our team and other builders about our products, games and the systems we make.',
   path: '/community',
 });
 

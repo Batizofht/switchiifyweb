@@ -12,6 +12,8 @@ const staticPages: { url: string; priority: number; changeFrequency: MetadataRou
   { url: "/openspace", priority: 0.9, changeFrequency: "weekly" },
   { url: "/neuroai", priority: 0.9, changeFrequency: "weekly" },
   { url: "/services", priority: 0.8, changeFrequency: "monthly" },
+  { url: "/services/software", priority: 0.8, changeFrequency: "monthly" },
+  { url: "/services/embedded", priority: 0.8, changeFrequency: "monthly" },
   { url: "/services/3d-design", priority: 0.7, changeFrequency: "monthly" },
   { url: "/services/aaa-games", priority: 0.7, changeFrequency: "monthly" },
   { url: "/services/ai-integration", priority: 0.7, changeFrequency: "monthly" },

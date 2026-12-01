@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ServiceDetailTemplate } from '@/components/ui/ServiceDetailTemplate';
 import { buildPageMetadata } from '@/lib/seo';
+import { media } from '@/lib/media';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'AAA Open-World Games',
@@ -11,16 +12,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AaaGamesPage() {
   return (
     <ServiceDetailTemplate
-      eyebrow="Switchiify Services — AAA Production"
+      path="/services/aaa-games"
+      image={media.rwandaHills}
       title="AAA Open-World Games"
       tagline="Full production services for large-scale open-world titles."
       description="We partner with studios and publishers to deliver open-world titles at AAA scale — from world systems to live-service infrastructure."
-      accentText="text-zinc-400"
-      stats={[
-        { value: '100km²', label: 'Largest World Built' },
-        { value: '40+', label: 'Engineers Available' },
-        { value: '5', label: 'Live-Service Titles' }
-      ]}
       features={[
         { title: 'Open-World Systems', desc: "Streaming, LOD, and world-state architecture built for massive scale." },
         { title: 'Live-Service Infrastructure', desc: "Backend systems for seasons, economies, and always-on content." },

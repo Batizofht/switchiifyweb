@@ -3,8 +3,8 @@
 import { useState } from 'react';
 
 export default function ProfilePage() {
-  const [name, setName] = useState('Jean Baptiste');
-  const [email, setEmail] = useState('mubaptiste2005@gmail.com');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
 
   const inputClass =
     'w-full bg-zinc-900 border border-zinc-800 rounded-sm px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-600 transition-colors text-sm';

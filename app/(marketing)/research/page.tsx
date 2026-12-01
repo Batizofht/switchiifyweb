@@ -1,97 +1,69 @@
-'use client';
-
 import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import Image from 'next/image';
+import { PageIntro } from '@/components/ui/PageIntro';
+import { Reveal } from '@/components/ui/Reveal';
+import { LinkButton } from '@/components/ui/LinkButton';
+import { ArrowRight } from '@/components/ui/icons';
+import { MediaCaption } from '@/components/ui/MediaCredit';
+import { media } from '@/lib/media';
+import { mailto } from '@/lib/contact';
 
 const divisions = [
   {
-    name: 'Robotics',
-    href: '/research/robotics',
-    color: 'bg-white',
-    desc: 'Adaptive locomotion, tactile feedback, and swarm coordination for machines that move like they understand.',
-  },
-  {
     name: 'Electronics',
     href: '/research/electronics',
-    color: 'bg-white',
-    desc: 'Custom silicon and low-power circuit design for the hardware behind every Switchiify product.',
+    body: 'Sensor boards, control electronics and low-power circuits for the devices in our products and client systems.',
+  },
+  {
+    name: 'Robotics',
+    href: '/research/robotics',
+    body: 'Motion control, sensing and the software that lets machines work safely around people.',
   },
   {
     name: 'Laboratory',
     href: '/research/laboratory',
-    color: 'bg-white',
-    desc: 'The shared testing ground where every Switchiify prototype meets real-world conditions.',
+    body: 'Where prototypes are built, measured and tested before they go anywhere near a client.',
   },
 ];
 
 export default function ResearchIndexPage() {
-  const gridRef = useRef(null);
-  const gridInView = useInView(gridRef, { once: true, margin: '-80px' });
-
   return (
-    <div className="bg-black min-h-screen">
-      <section className="relative pt-40 pb-20 px-3 sm:px-6 md:px-10">
-        <div className="max-w-[1400px] mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-5"
-          >
-            Research
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.0] max-w-4xl mb-6"
-          >
-            The work behind<br />what we ship.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="text-zinc-400 text-base md:text-lg max-w-xl leading-relaxed"
-          >
-            Three research divisions building the hardware, systems, and testing infrastructure behind Gamingar, Neuro AI, and OpenSpace.
-          </motion.p>
-        </div>
-      </section>
+    <div className="bg-black">
+      <PageIntro
+        eyebrow="Research"
+        title="The work behind what we ship."
+        lede="Our research is practical: hardware and control work that ends up inside the embedded systems, devices and products we deliver."
+      />
 
-      <section ref={gridRef} className="py-16 md:py-24 border-t border-zinc-900">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {divisions.map((d, i) => (
-            <motion.div
-              key={d.name}
-              initial={{ opacity: 0, y: 20 }}
-              animate={gridInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-            >
-              <Link
-                href={d.href}
-                className="group block p-8 rounded-md bg-white/[0.03] border border-white/10 hover:border-white/20 transition-colors h-full"
-              >
-                <h3 className="text-white font-semibold text-xl mb-3">{d.name}</h3>
-                <p className="text-zinc-500 text-sm leading-relaxed mb-4">{d.desc}</p>
-                <span className="text-zinc-500 group-hover:text-white text-xs transition-colors">
-                  Learn more
-                </span>
+      <Reveal className="shell">
+        <div className="relative aspect-[16/9] md:aspect-[21/9] overflow-hidden rounded-md bg-raised">
+          <Image src={media.soldering.src} alt={media.soldering.alt} fill sizes="100vw" className="object-cover" />
+        </div>
+        <MediaCaption asset={media.soldering} className="mt-3" />
+      </Reveal>
+
+      <section className="shell py-24 md:py-32 grid lg:grid-cols-12 gap-6">
+        <p className="eyebrow lg:col-span-3 pt-2">Divisions</p>
+        <ul className="lg:col-span-9 border-b border-line">
+          {divisions.map((d) => (
+            <li key={d.href}>
+              <Link href={d.href} className="group grid md:grid-cols-9 gap-2 md:gap-8 items-baseline py-7 border-t border-line">
+                <span className="md:col-span-3 text-2xl font-medium tracking-[-0.02em] text-white">{d.name}</span>
+                <span className="md:col-span-5 text-zinc-400 leading-relaxed">{d.body}</span>
+                <ArrowRight className="hidden md:block w-4 h-4 justify-self-end text-zinc-600 group-hover:text-white group-hover:translate-x-1 transition-all" />
               </Link>
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="py-24 border-t border-zinc-900 text-center px-3 sm:px-6">
-        <p className="text-zinc-400 text-base mb-6">Working on something that overlaps with our research? Let&apos;s talk.</p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center px-7 py-3 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
-        >
-          Talk to the Research Team
-        </Link>
+      <section className="border-t border-line">
+        <Reveal className="shell py-24 md:py-32 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.03em] leading-[1.05] text-white max-w-2xl">
+            Working on something close to this?
+          </h2>
+          <LinkButton href={mailto('partner', 'Research collaboration')}>Talk to us</LinkButton>
+        </Reveal>
       </section>
     </div>
   );

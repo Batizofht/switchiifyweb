@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gamingar',
-  description: "Gamingar is Switchiify's vision of the next-generation gaming interface — where input becomes instinctive and immersion feels natural.",
+  description: "Gamingar is the Switchiify games studio. Our first game is HIST, an open world set in the hills of Gasabo, centuries ago.",
   path: '/gamingar',
 });
 

@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Help Center',
-  description: 'Answers, guides, and account support across every Switchiify product — Getting Started, OpenSpace, Gamingar, Neuro AI, Billing, and Account & Security.',
+  description: 'Account, billing and product help for Switchiify. Write to support@switchiify.com.',
   path: '/help',
 });
 

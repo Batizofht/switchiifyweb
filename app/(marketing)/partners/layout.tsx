@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Partnership Program',
-  description: 'Grow with Switchiify — become a Technology, Solutions, or Reseller partner and build with Gamingar, Neuro AI, and OpenSpace.',
+  description: 'Partner with Switchiify as a technology, delivery or reseller partner. Write to partner@switchiify.com.',
   path: '/partners',
 });
 

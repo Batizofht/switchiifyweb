@@ -1,86 +1,117 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { companyLinks, serviceLinks, researchLinks } from './megaMenuData';
+import { companyGroups, serviceGroups, type NavGroup } from '@/lib/navigation';
+import { ArrowRight, ArrowUpRight } from '@/components/ui/icons';
+import { media } from '@/lib/media';
+import { MediaCaption } from '@/components/ui/MediaCredit';
+
+export type MenuPanel = 'services' | 'company';
+
+const panels: Record<
+  MenuPanel,
+  { groups: NavGroup[]; feature: { href: string; image: string; kicker: string; title: string } }
+> = {
+  services: {
+    groups: serviceGroups,
+    feature: {
+      href: '/services',
+      image: media.chip.src,
+      kicker: 'Services',
+      title: 'From firmware to the platform your team logs into.',
+    },
+  },
+  company: {
+    groups: companyGroups,
+    feature: {
+      href: '/gamingar',
+      image: '/brand/gamingar-wordmark.png',
+      kicker: 'Gamingar',
+      title: 'HIST — our first world, in development.',
+    },
+  },
+};
 
 interface MegaMenuProps {
-  isOpen: boolean;
+  panel: MenuPanel | null;
+  onNavigate: () => void;
 }
 
-const columns = [
-  { label: 'Company', links: companyLinks, seeAll: '/about' },
-  { label: 'Services', links: serviceLinks, seeAll: '/services' },
-  { label: 'Research', links: researchLinks, seeAll: '/research' },
-];
-
-const ExternalIcon = () => (
-  <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-  </svg>
-);
-
-export function MegaMenu({ isOpen }: MegaMenuProps) {
+export function MegaMenu({ panel, onNavigate }: MegaMenuProps) {
   return (
     <AnimatePresence>
-      {isOpen && (
+      {panel && (
         <motion.div
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.16, ease: 'easeOut' }}
-          className="absolute top-full left-0 right-0 bg-white dark:bg-black border-b border-zinc-200 dark:border-white/10"
+          key="mega"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+          className="absolute top-full inset-x-0 bg-black border-b border-line"
         >
-          <div className="max-w-[1400px] mx-auto px-10 py-10 grid grid-cols-3">
-            {columns.map(({ label, links, seeAll }, colIndex) => (
-              <div
-                key={label}
-                className={`pr-12 ${colIndex > 0 ? 'pl-12 border-l border-zinc-200 dark:border-white/10' : ''}`}
-              >
-                <span className="block text-[11px] uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500 font-semibold pb-3 mb-4 border-b border-zinc-200 dark:border-white/10">
-                  {label}
-                </span>
-                <ul className="space-y-3 mb-5">
-                  {links.map((link, i) => {
-                    const isExternal = (link as { external?: boolean }).external;
-                    const isHighlight = (link as { highlight?: boolean }).highlight;
-                    const linkClassName = `group flex items-center gap-2 text-sm py-0.5 transition-colors duration-150 ${
-                      isHighlight
-                        ? 'text-zinc-900 dark:text-white font-medium'
-                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                    }`;
-                    return (
-                      <motion.li
-                        key={link.href + link.label}
-                        initial={{ opacity: 0, x: -6 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.02, duration: 0.15 }}
-                      >
-                        {isExternal ? (
-                          <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
-                            {isHighlight && <span className="w-1 h-1 bg-zinc-900 dark:bg-white shrink-0" />}
-                            {link.label}
-                            <ExternalIcon />
-                          </a>
-                        ) : (
-                          <Link href={link.href} className={linkClassName}>
-                            {isHighlight && <span className="w-1 h-1 bg-zinc-900 dark:bg-white shrink-0" />}
-                            {link.label}
-                          </Link>
-                        )}
-                      </motion.li>
-                    );
-                  })}
+          <motion.div
+            key={panel}
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="shell py-10 grid grid-cols-[1fr_1fr_1fr_300px] gap-10"
+          >
+            {panels[panel].groups.map((group) => (
+              <div key={group.title}>
+                <p className="eyebrow mb-5">{group.title}</p>
+                <ul className="space-y-3">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      {link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={onNavigate}
+                          className="inline-flex items-center gap-1.5 text-[15px] text-zinc-300 hover:text-white transition-colors"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          onClick={onNavigate}
+                          className="text-[15px] text-zinc-300 hover:text-white transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
                 </ul>
-                <Link
-                  href={seeAll}
-                  className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] font-semibold text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
-                >
-                  See all {label.toLowerCase()} →
-                </Link>
               </div>
             ))}
-          </div>
+
+            <Link href={panels[panel].feature.href} onClick={onNavigate} className="group block">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-raised">
+                <Image
+                  src={panels[panel].feature.image}
+                  alt=""
+                  fill
+                  sizes="300px"
+                  className={
+                    panels[panel].feature.image.startsWith('/brand/')
+                      ? 'object-contain p-10 transition-transform duration-700 ease-out group-hover:scale-[1.03]'
+                      : 'object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]'
+                  }
+                />
+              </div>
+              <p className="eyebrow mt-4 mb-1.5">{panels[panel].feature.kicker}</p>
+              <p className="text-sm text-white leading-snug flex items-start gap-2">
+                <span>{panels[panel].feature.title}</span>
+                <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+              </p>
+            </Link>
+            {panel === 'services' && <MediaCaption asset={media.chip} className="-mt-6 col-start-4 text-[11px]" />}
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import Image from 'next/image';
 
 const cards = [
   {
@@ -30,10 +31,12 @@ export function OpenSpaceSection() {
     <section className="relative">
       {/* Sticky background */}
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
-        <img
+        <Image
           src="/designing_images_support/9e07b2c911929de5c523877a2ee3071f017b3893.png"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-black/65" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
@@ -114,10 +117,12 @@ export function OpenSpaceSection() {
             >
               {cards.map((card) => (
                 <div key={card.title} className="group relative overflow-hidden rounded-md h-56">
-                  <img
+                  <Image
                     src={card.img}
                     alt={card.title}
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5">

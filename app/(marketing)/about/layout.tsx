@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'About',
-  description: 'Three platforms, one direction — Switchiify builds Gamingar, Neuro AI, and OpenSpace, led by people who build, not just manage.',
+  description: 'Switchiify is an engineering company from Kigali that designs and builds custom software, embedded systems and interactive worlds.',
   path: '/about',
 });
 

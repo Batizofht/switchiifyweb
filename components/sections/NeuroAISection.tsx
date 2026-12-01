@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import Image from 'next/image';
 
 const features = [
   {
@@ -27,10 +28,12 @@ export function NeuroAISection() {
     <section className="relative">
       {/* Sticky background */}
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
-        <img
+        <Image
           src="/designing_images_support/8bf4e5a95ca1f8f7420629a049ac50a82730cdd9.png"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-black/75" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />

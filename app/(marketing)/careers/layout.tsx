@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Careers',
-  description: "Build the future with us. We're a team of builders, dreamers, and engineers working across gaming, AI, and business infrastructure — from Kigali to the world.",
+  description: 'We hire engineers, artists and designers in Kigali for software, embedded systems, games and product design. Apply at info@switchiify.com.',
   path: '/careers',
 });
 

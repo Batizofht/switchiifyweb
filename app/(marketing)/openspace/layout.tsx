@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'OpenSpace',
-  description: 'OpenSpace is a business collaboration platform built for the way modern teams actually work — enterprise security, mobile-first design, and a global CDN.',
+  description: 'OpenSpace is a shared workspace for teams and businesses: documents, tasks and conversation together, on any screen. It runs on Spandbox.',
   path: '/openspace',
 });
 

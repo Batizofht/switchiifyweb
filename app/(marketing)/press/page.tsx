@@ -1,79 +1,116 @@
-'use client';
+import Image from 'next/image';
+import { PageIntro, SectionHead } from '@/components/ui/PageIntro';
+import { Reveal } from '@/components/ui/Reveal';
+import { LinkButton } from '@/components/ui/LinkButton';
+import { inboxes, mailto } from '@/lib/contact';
 
-import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+const assets = [
+  {
+    name: 'Switchiify mark',
+    note: 'Black, transparent background · PNG',
+    file: '/officiallogo-mark.png',
+    preview: '/officiallogo-mark-white.png',
+    width: 480,
+    height: 257,
+  },
+  {
+    name: 'Switchiify mark, white',
+    note: 'For dark backgrounds · PNG',
+    file: '/officiallogo-mark-white.png',
+    preview: '/officiallogo-mark-white.png',
+    width: 480,
+    height: 257,
+  },
+  {
+    name: 'Switchiify badge',
+    note: 'High resolution, 3464 px · PNG',
+    file: '/switchiify_log_comp_copy_right.png',
+    preview: '/switchiify_log_comp_copy_right.png',
+    width: 3464,
+    height: 3464,
+  },
+  {
+    name: 'Gamingar mark',
+    note: 'Colour · PNG',
+    file: '/brand/gamingar-mark.png',
+    preview: '/brand/gamingar-mark.png',
+    width: 256,
+    height: 256,
+  },
+];
 
-const mentions = [
-  { outlet: 'TechCrunch', title: 'Switchiify raises Series A to build "adaptive" gaming and AI infrastructure', date: 'Apr 2026' },
-  { outlet: 'The Next Web', title: 'How a Kigali startup is rethinking human-AI interaction', date: 'Feb 2026' },
-  { outlet: 'Rest of World', title: 'The African tech companies building for a global market', date: 'Dec 2025' },
+const facts = [
+  { label: 'Company', value: 'Switchiify Platforms Inc.' },
+  { label: 'Headquarters', value: 'Kigali, Rwanda' },
+  { label: 'What we do', value: 'Custom software, embedded systems and interactive worlds' },
+  { label: 'Products', value: 'Gamingar (HIST), OpenSpace, Neuro AI, Spandbox' },
 ];
 
 export default function PressPage() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
-
   return (
-    <div className="bg-black min-h-screen">
-      <section className="relative pt-40 pb-20 px-3 sm:px-6 md:px-10">
-        <div className="max-w-[1400px] mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-5"
-          >
-            Press &amp; Media
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.0] max-w-4xl mb-6"
-          >
-            Switchiify in the news.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-            className="text-zinc-400 text-base md:text-lg max-w-xl leading-relaxed"
-          >
-            Media resources, brand assets, and coverage of Switchiify&apos;s products and research.
-          </motion.p>
-        </div>
-      </section>
+    <div className="bg-black">
+      <PageIntro
+        eyebrow="Press"
+        title="For journalists and editors."
+        lede="Interview requests, background on what we build, and logo files you are free to use when writing about Switchiify."
+      >
+        <LinkButton href={mailto('info', 'Press enquiry')}>
+          {inboxes.info.address}
+        </LinkButton>
+      </PageIntro>
 
-      <section ref={ref} className="py-16 md:py-24 border-t border-zinc-900">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10">
-          <p className="text-xs uppercase tracking-[0.25em] text-zinc-500 mb-8">In the Press</p>
-          <div className="flex flex-col">
-            {mentions.map((m, i) => (
-              <motion.div
-                key={m.title}
-                initial={{ opacity: 0, y: 12 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-5 border-b border-zinc-900"
-              >
-                <div>
-                  <p className="text-white font-medium text-sm mb-0.5">{m.title}</p>
-                  <p className="text-zinc-500 text-xs">{m.outlet} · {m.date}</p>
+      <section className="border-t border-line">
+        <div className="shell py-24 md:py-32">
+          <SectionHead eyebrow="Fact sheet" title="Switchiify at a glance" />
+          <div className="grid lg:grid-cols-12 gap-6">
+            <dl className="lg:col-span-9 lg:col-start-4 border-b border-line">
+              {facts.map((f) => (
+                <div key={f.label} className="grid sm:grid-cols-3 gap-2 py-5 border-t border-line">
+                  <dt className="text-sm text-zinc-500">{f.label}</dt>
+                  <dd className="sm:col-span-2 text-white">{f.value}</dd>
                 </div>
-              </motion.div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="py-24 border-t border-zinc-900 text-center px-3 sm:px-6">
-        <p className="text-zinc-400 text-base mb-6">For interview requests, brand assets, or press inquiries:</p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center px-7 py-3 rounded-sm bg-white text-black text-xs font-semibold uppercase tracking-[0.1em] hover:bg-zinc-200 transition-colors duration-300"
-        >
-          Contact Media Team
-        </Link>
+      <section className="border-t border-line">
+        <div className="shell py-24 md:py-32">
+          <SectionHead eyebrow="Brand assets" title="Logos" />
+          <div className="grid lg:grid-cols-12 gap-6">
+            <ul className="lg:col-span-9 lg:col-start-4 grid sm:grid-cols-2 gap-4">
+              {assets.map((a, i) => (
+                <Reveal as="li" key={a.name} delay={i * 0.05}>
+                  <a href={a.file} download className="group block">
+                    <div className="relative aspect-[16/10] rounded-md bg-raised border border-line flex items-center justify-center overflow-hidden group-hover:border-line-strong transition-colors">
+                      <Image
+                        src={a.preview}
+                        alt=""
+                        width={a.width}
+                        height={a.height}
+                        sizes="200px"
+                        className="w-auto h-1/3 object-contain"
+                      />
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 mt-3">
+                      <span className="text-white">{a.name}</span>
+                      <span className="text-sm text-zinc-500 group-hover:text-white transition-colors">Download</span>
+                    </div>
+                    <p className="text-sm text-zinc-500 mt-1">{a.note}</p>
+                  </a>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+          <p className="lg:pl-[25%] mt-10 text-sm text-zinc-500 max-w-2xl">
+            Please don&apos;t recolour, stretch or redraw the marks. If you need a format that isn&apos;t here, write to{' '}
+            <a href={mailto('info', 'Press assets')} className="text-white underline underline-offset-4 decoration-zinc-600 hover:decoration-white">
+              {inboxes.info.address}
+            </a>
+            .
+          </p>
+        </div>
       </section>
     </div>
   );

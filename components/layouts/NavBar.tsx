@@ -1,385 +1,316 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MegaMenu } from './MegaMenu';
-import Button from '../ui/Button/Button';
-import { SearchInput } from '../ui/Input';
-import { companyLinks, serviceLinks, researchLinks } from './megaMenuData';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
+import { MegaMenu, type MenuPanel } from './MegaMenu';
+import { SearchDialog, SearchIcon } from './SearchDialog';
+import { companyGroups, serviceGroups, type NavGroup } from '@/lib/navigation';
+import { ArrowUpRight, ChevronDown } from '@/components/ui/icons';
 
-const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Company', hasDropdown: true },
+type NavItem =
+  | { label: string; panel: MenuPanel }
+  | { label: string; href: string; external?: boolean };
+
+const navItems: NavItem[] = [
+  { label: 'Services', panel: 'services' },
   { label: 'Gamingar', href: '/gamingar' },
   { label: 'OpenSpace', href: '/openspace' },
-  { label: 'Spandbox', href: 'https://spandbox.com', external: true },
   { label: 'Neuro AI', href: '/neuroai' },
+  { label: 'Spandbox', href: 'https://spandbox.com', external: true },
+  { label: 'Company', panel: 'company' },
 ];
 
-const mobileCategories = {
-  company: { label: 'Company', links: companyLinks },
-  services: { label: 'Services', links: serviceLinks },
-  research: { label: 'Research', links: researchLinks },
-} as const;
-
-type MobileView = 'root' | keyof typeof mobileCategories;
-
-const ExternalIcon = () => (
-  <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-  </svg>
-);
+const mobileGroups: { id: MenuPanel; label: string; groups: NavGroup[] }[] = [
+  { id: 'services', label: 'Services', groups: serviceGroups },
+  { id: 'company', label: 'Company', groups: companyGroups },
+];
 
 export function NavBar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [mobileView, setMobileView] = useState<MobileView>('root');
-  const searchRef = useRef<HTMLInputElement>(null);
-  const searchContainerRef = useRef<HTMLDivElement>(null);
-  const menuTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const showBg = isScrolled || isMenuOpen || isMobileOpen || isSearchOpen;
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [panel, setPanel] = useState<MenuPanel | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MenuPanel | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchKey, setSearchKey] = useState(0);
+  const [lastPath, setLastPath] = useState(pathname);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const closeMobileMenu = () => {
-    setIsMobileOpen(false);
-    setMobileView('root');
-  };
+  const solid = scrolled || panel !== null || mobileOpen;
+
+  const closeAll = useCallback(() => {
+    setPanel(null);
+    setMobileOpen(false);
+    setMobileSection(null);
+    setSearchOpen(false);
+  }, []);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 30);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Close menus whenever the route changes (state adjusted during render, not in an effect).
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setPanel(null);
+    setMobileOpen(false);
+    setMobileSection(null);
+    setSearchOpen(false);
+  }
+
   useEffect(() => {
-    if (!isSearchOpen) return;
-
-    function onPointerDown(e: MouseEvent | TouchEvent) {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
-        setIsSearchOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeAll();
+        return;
       }
-    }
-
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setIsSearchOpen(false);
-    }
-
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('touchstart', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('touchstart', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      const target = e.target as HTMLElement;
+      const typing = target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+        e.preventDefault();
+        setPanel(null);
+        setMobileOpen(false);
+        setSearchKey((k) => k + 1);
+        setSearchOpen(true);
+      }
     };
-  }, [isSearchOpen]);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [closeAll]);
 
-  const handleMenuEnter = () => {
-    if (menuTimerRef.current) clearTimeout(menuTimerRef.current);
-    setIsMenuOpen(true);
+  // Lock page scroll behind the mobile menu.
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  const openPanel = (p: MenuPanel) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setPanel(p);
   };
 
-  const handleMenuLeave = () => {
-    menuTimerRef.current = setTimeout(() => setIsMenuOpen(false), 150);
+  const scheduleClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setPanel(null), 140);
   };
 
-  const textColor = showBg
-    ? 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
-    : 'text-white/90 hover:text-white';
+  const linkClass = 'text-[14px] font-medium text-zinc-300 hover:text-white transition-colors';
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        showBg
-          ? 'bg-white/90 dark:bg-black/90 backdrop-blur-xl border-b border-zinc-200 dark:border-white/5'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav className="max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10 flex items-center justify-between h-14 gap-3">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <Image
-            src="/officiallogo-mark-white.png"
-            alt="Switchiify"
-            width={30}
-            height={16}
-            className="object-contain"
-          />
-          <span
-            className={`text-sm font-semibold tracking-tight ${
-              isSearchOpen ? 'hidden sm:inline' : ''
-            } ${showBg ? 'text-zinc-900 dark:text-white' : 'text-white'}`}
-          >
-            Switchiify
-          </span>
-        </Link>
+    <>
+      <header
+        onMouseLeave={scheduleClose}
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+          solid ? 'bg-black/85 backdrop-blur-xl border-b border-line' : 'bg-transparent border-b border-transparent'
+        }`}
+      >
+        <nav className="shell flex items-center justify-between h-16 gap-6" aria-label="Main">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Switchiify home">
+            <Image src="/officiallogo-mark-white.png" alt="" width={30} height={16} className="object-contain" />
+            <span className="text-[15px] font-semibold tracking-tight text-white">Switchiify</span>
+          </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
-          {navItems.map((item) =>
-            item.hasDropdown ? (
-              <button
-                key={item.label}
-                onMouseEnter={handleMenuEnter}
-                onMouseLeave={handleMenuLeave}
-                className={`flex items-center gap-1 text-sm font-medium transition-colors duration-200 ${textColor}`}
-              >
-                {item.label}
-                <svg
-                  className="w-3.5 h-3.5 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-            ) : item.external ? (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-1 text-sm font-medium transition-colors duration-200 ${textColor}`}
-              >
-                {item.label}
-                <ExternalIcon />
-              </a>
-            ) : (
-              <Link
-                key={item.label}
-                href={item.href!}
-                className={`text-sm font-medium transition-colors duration-200 ${textColor}`}
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+          <ul className="hidden lg:flex items-center gap-8">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                {'panel' in item ? (
+                  <button
+                    type="button"
+                    onMouseEnter={() => openPanel(item.panel)}
+                    onClick={() => setPanel(panel === item.panel ? null : item.panel)}
+                    aria-expanded={panel === item.panel}
+                    className={`flex items-center gap-1 ${linkClass} ${panel === item.panel ? 'text-white' : ''}`}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={`w-3 h-3 transition-transform duration-200 ${panel === item.panel ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                ) : item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={scheduleClose}
+                    className={`flex items-center gap-1 ${linkClass}`}
+                  >
+                    {item.label}
+                    <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    onMouseEnter={scheduleClose}
+                    className={`${linkClass} ${pathname.startsWith(item.href) ? 'text-white' : ''}`}
+                  >
+                    {item.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-1 lg:gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPanel(null);
+                setMobileOpen(false);
+                setSearchKey((k) => k + 1);
+                setSearchOpen(true);
+              }}
+              aria-label="Search"
+              title="Search (Ctrl K)"
+              className="p-2 text-zinc-300 hover:text-white transition-colors"
+            >
+              <SearchIcon />
+            </button>
+            <Link href="/signin" className={`hidden lg:inline-flex px-3 ${linkClass}`}>
+              Sign in
+            </Link>
+            <a
+              href="https://app.spandbox.com/register"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex items-center h-9 px-4 rounded-full bg-white text-black text-[13px] font-semibold hover:bg-zinc-200 transition-colors"
+            >
+              Join OpenSpace
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              className="lg:hidden -mr-2 p-2 text-white"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                {mobileOpen ? (
+                  <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                ) : (
+                  <path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        <div className="hidden lg:block" onMouseEnter={() => panel && openPanel(panel)}>
+          <MegaMenu panel={panel} onNavigate={closeAll} />
         </div>
 
-        {/* Right side */}
-        <div className={`flex items-center gap-3 ${isSearchOpen ? 'flex-1 min-w-0 justify-end' : ''}`}>
-          <AnimatePresence mode="wait">
-            {isSearchOpen ? (
-              <div ref={searchContainerRef} className="flex-1 min-w-0 max-w-[280px]">
-                <SearchInput
-                  key="search"
-                  ref={searchRef}
-                  isExpanded={isSearchOpen}
-                  onClose={() => setIsSearchOpen(false)}
-                  variant={showBg ? 'solid' : 'glass'}
-                  placeholder="Search..."
-                />
-              </div>
-            ) : (
-              <motion.div
-                key="actions"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex items-center gap-2"
-              >
-                <Link href="/signin">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className={`hidden md:inline-flex ${
-                      showBg
-                        ? 'border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-white/20 dark:text-white dark:hover:bg-white/10'
-                        : 'border-white/30 text-white hover:bg-white/10'
-                    }`}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="lg:hidden h-[calc(100dvh-4rem)] overflow-y-auto bg-black"
+            >
+              <div className="shell py-6 flex flex-col">
+                {mobileGroups.map(({ id, label, groups }) => (
+                  <div key={id} className="border-b border-line">
+                    <button
+                      type="button"
+                      onClick={() => setMobileSection(mobileSection === id ? null : id)}
+                      aria-expanded={mobileSection === id}
+                      className="w-full flex items-center justify-between py-4 text-lg font-medium text-white"
+                    >
+                      {label}
+                      <ChevronDown
+                        className={`w-4 h-4 text-zinc-500 transition-transform ${mobileSection === id ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    {mobileSection === id && (
+                      <div className="pb-5 space-y-6">
+                        {groups.map((group) => (
+                          <div key={group.title}>
+                            <p className="eyebrow mb-3">{group.title}</p>
+                            <ul className="space-y-2.5">
+                              {group.links.map((link) => (
+                                <li key={link.href}>
+                                  {link.external ? (
+                                    <a
+                                      href={link.href}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1.5 text-zinc-300"
+                                    >
+                                      {link.label}
+                                      <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                                    </a>
+                                  ) : (
+                                    <Link href={link.href} onClick={closeAll} className="text-zinc-300">
+                                      {link.label}
+                                    </Link>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                {navItems
+                  .filter((item): item is { label: string; href: string; external?: boolean } => 'href' in item)
+                  .map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 py-4 border-b border-line text-lg font-medium text-white"
+                      >
+                        {item.label}
+                        <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={closeAll}
+                        className="py-4 border-b border-line text-lg font-medium text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+
+                <div className="pt-8 flex flex-col gap-3">
+                  <a
+                    href="https://app.spandbox.com/register"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-12 rounded-full bg-white text-black font-semibold flex items-center justify-center"
+                  >
+                    Join OpenSpace
+                  </a>
+                  <Link
+                    href="/signin"
+                    onClick={closeAll}
+                    className="h-12 rounded-full border border-white/30 text-white font-semibold flex items-center justify-center"
                   >
                     Sign in
-                  </Button>
-                </Link>
-                <a href="https://app.spandbox.com/register" target="_blank" rel="noopener noreferrer" className="hidden md:block">
-                  <Button variant="primary" size="sm">
-                    Join OpenSpace
-                  </Button>
-                </a>
-                <button
-                  onClick={() => {
-                    setIsSearchOpen(true);
-                    setTimeout(() => searchRef.current?.focus(), 100);
-                  }}
-                  className={`p-1.5 transition-colors ${textColor}`}
-                  aria-label="Search"
-                >
-                  <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </button>
-                {/* Mobile menu toggle */}
-                <button
-                  onClick={() => setIsMobileOpen(!isMobileOpen)}
-                  className={`md:hidden p-1.5 transition-colors ${textColor}`}
-                  aria-label="Menu"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {isMobileOpen ? (
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    ) : (
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                    )}
-                  </svg>
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </nav>
-
-      {/* Mega Menu */}
-      <div onMouseEnter={handleMenuEnter} onMouseLeave={handleMenuLeave}>
-        <MegaMenu isOpen={isMenuOpen} />
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="md:hidden bg-black/95 backdrop-blur-xl border-b border-white/5 h-[calc(100dvh-3.5rem)] overflow-y-auto"
-          >
-            <div className="px-4 py-6">
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileView === 'root' ? (
-                  <motion.div
-                    key="root"
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -16 }}
-                    transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="flex flex-col gap-5"
-                  >
-                    {navItems.map((item) => {
-                      if (item.hasDropdown) {
-                        return (
-                          <div key={item.label} className="flex flex-col gap-5">
-                            <button
-                              onClick={() => setMobileView('company')}
-                              className="flex items-center justify-between text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                            >
-                              {item.label}
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                              </svg>
-                            </button>
-                            <button
-                              onClick={() => setMobileView('services')}
-                              className="flex items-center justify-between text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                            >
-                              Services
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                              </svg>
-                            </button>
-                            <button
-                              onClick={() => setMobileView('research')}
-                              className="flex items-center justify-between text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                            >
-                              Research
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                              </svg>
-                            </button>
-                          </div>
-                        );
-                      }
-                      if (item.external) {
-                        return (
-                          <a
-                            key={item.label}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={closeMobileMenu}
-                            className="flex items-center gap-2 text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                          >
-                            {item.label}
-                            <ExternalIcon />
-                          </a>
-                        );
-                      }
-                      return (
-                        <Link
-                          key={item.label}
-                          href={item.href ?? '#'}
-                          onClick={closeMobileMenu}
-                          className="text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                        >
-                          {item.label}
-                        </Link>
-                      );
-                    })}
-                    <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-                      <Link href="/signin" onClick={closeMobileMenu}>
-                        <Button variant="outline" size="md" className="w-full">Sign in</Button>
-                      </Link>
-                      <a href="https://app.spandbox.com/register" target="_blank" rel="noopener noreferrer" onClick={closeMobileMenu}>
-                        <Button variant="primary" size="md" className="w-full">Join OpenSpace</Button>
-                      </a>
-                    </div>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key={mobileView}
-                    initial={{ opacity: 0, x: 16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 16 }}
-                    transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="flex flex-col gap-5"
-                  >
-                    <button
-                      onClick={() => setMobileView('root')}
-                      className="flex items-center gap-2 text-zinc-400 hover:text-white text-sm font-medium transition-colors mb-1"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
-                      Back
-                    </button>
-                    <span className="text-xs uppercase tracking-[0.2em] text-zinc-500 font-semibold">
-                      {mobileCategories[mobileView].label}
-                    </span>
-                    {mobileCategories[mobileView].links.map((link) => {
-                      const isExternal = (link as { external?: boolean }).external;
-                      return isExternal ? (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2 text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                        >
-                          {link.label}
-                          <ExternalIcon />
-                        </a>
-                      ) : (
-                        <Link
-                          key={link.label}
-                          href={link.href}
-                          onClick={closeMobileMenu}
-                          className="text-zinc-300 hover:text-white text-base font-medium transition-colors"
-                        >
-                          {link.label}
-                        </Link>
-                      );
-                    })}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+      <SearchDialog key={searchKey} open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 }

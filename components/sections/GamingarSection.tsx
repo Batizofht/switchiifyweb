@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { AutoVideo } from '@/components/ui/AutoVideo';
+import { videos } from '@/lib/media';
 
 const features = [
   { title: 'Adaptive Input', desc: 'Controls that respond to how you naturally move and think.' },
@@ -18,15 +20,7 @@ export function GamingarSection() {
     <section className="relative">
       {/* Sticky background */}
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src="/vid/gamingar.mp4" type="video/mp4" />
-        </video>
+        <AutoVideo sources={[videos.gamingar]} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/20" />
       </div>
 
@@ -61,7 +55,7 @@ export function GamingarSection() {
                   Immersive worlds.<br />Limitless creativity.
                 </p>
                 <p className="text-zinc-500 text-sm leading-relaxed mb-8 max-w-md">
-                  Gamingar is Switchiify's vision of the next-generation gaming interface — where input becomes instinctive and immersion feels natural. Experience gameplay powered by cinematic visuals and adaptive interactions.
+                  Gamingar is Switchiify&apos;s vision of the next-generation gaming interface — where input becomes instinctive and immersion feels natural. Experience gameplay powered by cinematic visuals and adaptive interactions.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link

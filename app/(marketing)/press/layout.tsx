@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Press & Media',
-  description: "Switchiify in the news — media resources, brand assets, and coverage of Switchiify's products and research.",
+  description: 'Press contact, company facts and downloadable Switchiify logos for journalists and editors.',
   path: '/press',
 });
 

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Machines That Move Like They Understand',
-  description: 'Our robotics division builds control systems that adapt to the physical world instead of demanding the world adapt to them.',
+  title: 'Robotics research',
+  description: 'Motion control, sensing, coordination and safe failure for robots that work around people.',
   path: '/research/robotics',
 });
 

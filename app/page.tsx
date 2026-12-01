@@ -3,17 +3,19 @@ import {
   GamingarSection,
   NeuroAISection,
   OpenSpaceSection,
-  CommunitySection,
+  ServicesSection,
+  ClosingSection,
 } from '@/components/sections';
 
 export default function Home() {
   return (
-    <div className="bg-black">
+    <>
       <HeroSection />
       <GamingarSection />
       <NeuroAISection />
       <OpenSpaceSection />
-      <CommunitySection />
-    </div>
+      <ServicesSection />
+      <ClosingSection />
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { blogPosts } from '@/lib/blogData';
 import { buildPageMetadata, SITE_URL } from '@/lib/seo';
@@ -53,7 +54,7 @@ export default async function BlogArticlePage({
     <div className="bg-black min-h-screen">
       {/* Hero */}
       <section className="relative min-h-[55vh] flex flex-col justify-end overflow-hidden">
-        <img src={post.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <Image src={post.image} alt="" fill preload sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
         <div className="relative z-10 max-w-3xl mx-auto w-full px-3 sm:px-6 md:px-10 pb-16 pt-40">
           <Link href="/blogs" className="text-zinc-400 hover:text-white text-xs transition-colors mb-6 inline-block">
